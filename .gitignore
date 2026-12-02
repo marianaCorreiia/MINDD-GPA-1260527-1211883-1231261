@@ -1,1 +1,6 @@
 *.csv
+# Séries derivadas da Task 1 (pequenas), necessárias para correr a Task 2 sem repetir a Task 1
+!Parte2/hourly_series_task1.csv
+!Parte2/daily_weather_task1.csv
+Parte2/task3_outputs/
+Parte2/__pycache__/

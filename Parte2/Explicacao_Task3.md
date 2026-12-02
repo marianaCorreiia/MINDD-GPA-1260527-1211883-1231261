@@ -1,6 +1,6 @@
 # Task 3 — Machine Learning: desenho e comparação inicial
 
-Este documento cobre os dois primeiros pontos da Task 3: **seleção/desenho dos modelos e atributos** e **implementação com comparação em validação**. O código reproduzível está em [task3.py](./task3.py); os resultados são escritos em `task3_outputs/`.
+Este documento cobre os dois primeiros pontos da Task 3: **seleção/desenho dos modelos e atributos** e **implementação com comparação em validação**. O código reproduzível está em [task3.ipynb](./task3.ipynb); os resultados são escritos em `task3_outputs/`.
 
 ## 1. Modelos e estratégia
 
@@ -26,15 +26,15 @@ O número de postos ativos não foi incluído: não existe essa variável no art
 
 ## 3. Validação e comparação
 
-O script lê o protocolo da Task 1 e mantém os quatro folds trimestrais expansivos. Em cada fold, só são usados exemplos de treino a partir de 2020-04-01 e anteriores ao primeiro dia de validação. A escala MASE usa o seasonal-naïve de 24 h no treino regular, como na Task 2. MAE e RMSE são agrupados sobre todas as horas; MASE é a média dos quatro valores por fold. Comparam-se os modelos com a MédiaHora-7d e com o modelo estatístico selecionado por nível na Task 2. O script altera os valores observados desde a emissão e confirma que os atributos de todos os horizontes permanecem iguais. O último bloco avaliado é 2021-Q3; o teste 2021-Q4 não é previsto nem usado para seleção.
+O caderno lê o protocolo da Task 1 e mantém os quatro folds trimestrais expansivos. Em cada fold, só são usados exemplos de treino a partir de 2020-04-01 e anteriores ao primeiro dia de validação. A escala MASE usa o seasonal-naïve de 24 h no treino regular, como na Task 2. MAE e RMSE são agrupados sobre todas as horas; MASE é a média dos quatro valores por fold. Comparam-se os modelos com a MédiaHora-7d e com o modelo estatístico selecionado por nível na Task 2. O caderno altera os valores observados desde a emissão e confirma que os atributos de todos os horizontes permanecem iguais. O último bloco avaliado é 2021-Q3; o teste 2021-Q4 não é previsto nem usado para seleção.
 
-Resultados numéricos e tempos de execução são produzidos por:
+Resultados numéricos e tempos de execução são produzidos ao executar o caderno `task3.ipynb`:
 
 ```bash
-python task3.py
+jupyter nbconvert --to notebook --execute task3.ipynb --inplace
 ```
 
-O comando cria:
+O caderno cria:
 
 - `task3_outputs/predictions_task3_ml.csv`: previsões dos dois modelos ML por hora e origem;
 - `task3_outputs/predictions_task3_comparison.csv`: previsões ML, baseline e selecionados da Task 2;
@@ -43,7 +43,8 @@ O comando cria:
 - `task3_outputs/paired_comparisons_task3.csv`: diferenças pareadas de MASE diário, IC bootstrap por blocos de 7 dias e folds ganhos;
 - `task3_outputs/tuning_task3.csv` e `ablation_task3.csv`: afinação temporal interna e ablações de atributos;
 - `task3_outputs/fit_times_task3.csv`: ajuste, afinação e previsão por origem (uma chamada com as 24 horas);
-- `task3_outputs/task3_run_info.json`: configurações, atributos e salvaguardas usadas.
+- `task3_outputs/task3_run_info.json`: configurações, atributos e salvaguardas usadas;
+- `task3_outputs/fig_task3_*.png`: gráficos de MASE por nível e por horizonte, diferenças pareadas com IC, ablação e uma semana de previsões (também mostrados no caderno).
 
 ## 4. Leitura dos resultados
 
