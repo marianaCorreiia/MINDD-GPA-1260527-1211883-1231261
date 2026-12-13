@@ -23,6 +23,14 @@ Selecionar o kernel **Python (mindd, PyTorch)** e executar todas as células por
 
 São necessárias as dependências em [requirements.txt](./requirements.txt). Para reproduzir a comparação entre paradigmas, executar primeiro [task3.ipynb](./task3.ipynb), que fornece os resumos de validação por fold e horizonte.
 
+## Análises de convergência e de compromissos
+
+Além da comparação de desempenho, o caderno inclui (sem voltar a treinar, a partir dos artefactos gravados):
+
+- **Convergência de todos os treinos** (2 arquiteturas × 4 níveis × 4 folds): a GRU atingiu o limite de 25 épocas em 7 dos 16 treinos, e a dimensão oculta 32 (o máximo da grelha) foi escolhida em 20 dos 32. A GRU está provavelmente sub-treinada; a LSTM pára cedo.
+- **Dados vs parâmetros:** cada fold tem só 183 a 456 exemplos diários para redes com 14 a 19 mil parâmetros (cerca de 30 a 105 parâmetros por exemplo), o que explica o desempenho inferior e a instabilidade. Uma segunda execução noutro computador deu GRU/Rede com MASE 1,07 em vez de 0,931.
+- **Compromissos entre paradigmas:** MASE médio estatístico 0,751 < ML 0,766 < MédiaHora-7d 0,797 < RNN 0,917. Mais complexidade não trouxe mais precisão; o custo de ajuste não acompanha a complexidade (o SARIMAX de Xiuzhou é o mais lento). Tabela qualitativa de precisão, estabilidade, custo, interpretabilidade e dados necessários.
+
 ## Figuras e artefactos
 
 O caderno mostra:
@@ -40,7 +48,8 @@ Os resultados são escritos em `task4_outputs/`:
 - `tuning_task4.csv`, `training_history_task4.csv`, `fit_times_task4.csv`
 - `comparison_task4_validation.csv`, `synthesis_task4_validation.csv`
 - `coherence_task4_by_fold.csv`, `coherence_task4_summary.csv`
+- `tradeoffs_task4_validation.csv` (compromissos entre paradigmas)
 - `fig_task4_*.png` (protocolo temporal, perfis, arquitetura, horizontes,
-  comparação entre paradigmas, previsão-exemplo, convergência, estabilidade e coerência espacial)
+  comparação entre paradigmas, previsão-exemplo, convergência (incluindo `fig_task4_convergence_all.png`), estabilidade e coerência espacial)
 
 O melhor resultado na validação não determina automaticamente o modelo final. A recomendação deve ponderar precisão, consistência temporal, horizonte, custo computacional e interpretabilidade. A avaliação final no teste só deve ocorrer depois de congeladas as escolhas do projeto.
